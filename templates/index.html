@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>XAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom triangle up shape for the colored icons */
+        .clip-triangle-up {
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            height: 0.75rem;
+            width: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-[#0f121a] text-white min-h-screen flex flex-col justify-between p-0 md:p-0">
+    <div class="w-full min-h-screen flex flex-col justify-between bg-[#12151f]">
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 py-4 border-b border-[#2a2e3a]">
+            <nav class="flex items-center space-x-8 text-xs font-normal text-[#a0a0a0] select-none">
+                <div class="flex items-center space-x-1 text-white font-semibold tracking-wide cursor-pointer">
+                    <span class="text-white text-lg font-semibold tracking-wide">XAI</span>
+                </div>
+                <a class="hover:text-white transition border-b border-transparent hover:border-[#2a2e3a] pb-1" href="#">HOME</a>
+                <a class="hover:text-white transition border-b border-transparent hover:border-[#2a2e3a] pb-1" href="/static/chatbot.html">CHATBOT</a>
+            </nav>
+            <div class="flex items-center space-x-6 text-xs font-normal text-[#a0a0a0] select-none">
+                <button aria-label="Search" class="hover:text-white transition">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="px-4 py-1 rounded-full border border-white text-xs font-semibold hover:bg-white hover:text-[#12151f] transition">
+                    EMPOWER YOUR MEDICINE
+                </button>
+                <button class="flex items-center space-x-1 hover:text-white transition">
+                    <span>MENU</span>
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+        <!-- Main content -->
+        <main class="flex flex-1 flex-col md:flex-row px-4 md:px-20 py-14 gap-10 md:gap-0 w-full h-full items-center justify-center">
+            <!-- Left content -->
+            <section class="flex flex-col max-w-xl space-y-8 w-full md:w-1/2 justify-center">
+                <!-- Left vertical dots -->
+                <div class="flex flex-col space-y-3 absolute left-8 top-[140px] md:static md:mt-0">
+                    <span class="w-3 h-3 border border-[#8a7de0] rounded-full flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 bg-[#8a7de0] rounded-full block"></span>
+                    </span>
+                    <span class="w-3 h-3 bg-white rounded-full"></span>
+                    <span class="w-3 h-3 bg-white rounded-full"></span>
+                    <span class="w-3 h-3 bg-white rounded-full"></span>
+                </div>
+                <div class="pt-6 md:pt-0">
+                    <p class="text-lg font-normal text-white/80 tracking-wide mb-2">YOUR FINGERTIPS</p>
+                    <h1 class="text-5xl md:text-6xl font-bold leading-snug max-w-[480px] mb-4">
+                        Empowering Healthcare with AI Tech
+                        <img alt="Purple and pink wave line icon representing AI technology" class="inline-block ml-2 -mt-1" height="32" src="https://storage.googleapis.com/a1aa/image/8ec2cce5-3807-4910-d5ac-053111d0ae82.jpg" width="60"/>
+                    </h1>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-[480px]">
+                    <div class="flex flex-col space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 bg-[#d9a1d9] clip-triangle-up"></div>
+                            <p class="text-lg font-semibold">Personalized Treatment Plans</p>
+                        </div>
+                        <p class="text-base text-white/50 max-w-[200px]">AI-powered algorithms can analyze</p>
+                    </div>
+                    <div class="flex flex-col space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 bg-[#8de0d9] clip-triangle-up"></div>
+                            <p class="text-lg font-semibold">Medical Image Analysis</p>
+                        </div>
+                        <p class="text-base text-white/50 max-w-[200px]">Medical images such as X-rays</p>
+                    </div>
+                    <div class="flex flex-col space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 bg-[#e0e1a1] clip-triangle-up"></div>
+                            <p class="text-lg font-semibold">Drug Discovery</p>
+                        </div>
+                        <p class="text-base text-white/50 max-w-[200px]">identify potential drug targets</p>
+                    </div>
+                </div>
+                <p class="text-lg max-w-[480px] text-white/80 mt-8">
+                    At Medialyze AI, we believe that AI technology has the power to transform the healthcare industry.
+                </p>
+                <button class="w-max px-7 py-3 border border-white rounded-full text-lg font-semibold hover:bg-white hover:text-[#12151f] transition mt-4" type="button">
+                    JOIN THE AI HEALTHCARE
+                </button>
+            </section>
+            <!-- Right content -->
+            <section class="relative flex-1 flex justify-center items-center w-full md:w-1/2 md:pl-24">
+                <img alt="Purple fuzzy 3D cell structure with small spheres connected by thin lines" class="max-w-full h-auto rounded-xl" height="480" src="https://storage.googleapis.com/a1aa/image/c0a68e53-37a3-48f4-42ba-0df2249865cf.jpg" width="700"/>
+            </section>
+        </main>
+        <!-- Footer bar -->
+        <footer class="flex items-center justify-between px-6 py-4 border-t border-[#2a2e3a] bg-[#12151f] select-none w-full">
+            <button aria-label="Mute" class="w-10 h-10 rounded-full bg-[#1a1c24] flex items-center justify-center text-[#8a7de0] hover:text-white transition">
+                <i class="fas fa-volume-mute"></i>
+            </button>
+            <div class="flex items-center space-x-2 text-[#8a7de0] text-lg font-light tracking-wide select-text">
+                <span>01</span>
+                <span class="hover:underline cursor-pointer">Unlock</span>
+                <span class="text-white font-normal">the Secrets of Your Brain</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <img alt="Close-up image of brain cells in a capsule shape" class="rounded-full" height="40" src="https://storage.googleapis.com/a1aa/image/f845cf67-1857-45d9-a116-4094986c3159.jpg" width="80"/>
+                <button class="bg-white text-[#12151f] text-xs font-semibold rounded-full px-5 py-2 whitespace-nowrap hover:brightness-90 transition" type="button">
+                    POWER OF PRECISION
+                </button>
+            </div>
+            <p class="max-w-[360px] text-[10px] text-white/70 leading-tight hidden md:block">
+                Our AI technology analyzes brain activity to provide insight into your mental and physical well-being. With our cutting-edge tools, take control of your health like never before.
+            </p>
+        </footer>
+    </div>
+</body>
+</html> 

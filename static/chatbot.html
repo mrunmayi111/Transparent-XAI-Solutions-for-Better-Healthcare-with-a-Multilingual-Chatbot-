@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Medical Image Analysis Chatbot
+  </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f3ff; /* light purple shade */
+    }
+   /* Animations for chat messages */
+   @keyframes slideInLeft {
+     0% {
+       opacity: 0;
+       transform: translateX(-20px);
+     }
+     100% {
+       opacity: 1;
+       transform: translateX(0);
+     }
+   }
+   @keyframes slideInRight {
+     0% {
+       opacity: 0;
+       transform: translateX(20px);
+     }
+     100% {
+       opacity: 1;
+       transform: translateX(0);
+     }
+   }
+   .animate-slide-in-left {
+     animation: slideInLeft 0.4s ease forwards;
+   }
+   .animate-slide-in-right {
+     animation: slideInRight 0.4s ease forwards;
+   }
+   /* Button hover and focus animations */
+   #analyze-btn {
+     transition: background-color 0.3s ease, transform 0.2s ease;
+     background-color: #7c3aed; /* Tailwind purple-700 */
+   }
+   #analyze-btn:hover {
+     background-color: #6d28d9; /* Tailwind purple-800 */
+     transform: scale(1.05);
+   }
+   #analyze-btn:focus {
+     outline: none;
+     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.6);
+   }
+   #choose-file-btn {
+     transition: color 0.3s ease, transform 0.2s ease;
+     color: #7c3aed; /* Tailwind purple-700 */
+   }
+   #choose-file-btn:hover {
+     color: #6d28d9; /* Tailwind purple-800 */
+     transform: scale(1.1);
+   }
+   #choose-file-btn:focus {
+     outline: none;
+     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.6);
+   }
+   /* Recent documents hover effect */
+   #recent-documents-list a {
+     transition: background-color 0.3s ease, transform 0.2s ease;
+   }
+   #recent-documents-list a:hover {
+     background-color: #ede9fe; /* Tailwind purple-100 */
+     transform: translateX(5px);
+   }
+   #recent-documents-list a:focus {
+     outline: none;
+     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.6);
+   }
+   /* Chat send button animations */
+   #chat-form button {
+     transition: background-color 0.3s ease, transform 0.2s ease;
+     background-color: #7c3aed; /* Tailwind purple-700 */
+   }
+   #chat-form button:hover {
+     background-color: #6d28d9; /* Tailwind purple-800 */
+     transform: scale(1.05);
+   }
+   #chat-form button:focus {
+     outline: none;
+     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.6);
+   }
+   /* Scrollbar styling for chat and recent docs */
+   #chat-messages::-webkit-scrollbar,
+   #recent-documents-list::-webkit-scrollbar {
+     width: 8px;
+   }
+   #chat-messages::-webkit-scrollbar-thumb,
+   #recent-documents-list::-webkit-scrollbar-thumb {
+     background-color: rgba(124, 58, 237, 0.5);
+     border-radius: 4px;
+   }
+   #chat-messages::-webkit-scrollbar-track,
+   #recent-documents-list::-webkit-scrollbar-track {
+     background-color: transparent;
+   }
+   /* Header background and text */
+   header {
+     background-color: #7c3aed; /* Tailwind purple-700 */
+     color: white;
+   }
+   /* Section backgrounds */
+   section {
+     background-color: white;
+   }
+   /* Labels and headings color */
+   label, h2 {
+     color: #5b21b6; /* Tailwind purple-800 */
+   }
+  </style>
+ </head>
+ <body class="min-h-screen flex flex-col">
+  <header class="shadow p-4 sticky top-0 z-30 select-none flex justify-between items-center">
+   <h1 class="text-2xl font-semibold">
+    Medical Image Analysis Chatbot
+   </h1>
+  </header>
+  <main class="flex-grow container mx-auto px-4 py-6 flex flex-col md:flex-row gap-8">
+   <section aria-label="Recent Documents Section" class="rounded-lg shadow p-6 w-full md:w-1/4 flex flex-col min-h-[60vh] max-h-[65vh]">
+    <h2 class="text-xl font-semibold mb-4 select-none">
+     Recent Documents
+    </h2>
+    <ul aria-label="List of recently analyzed documents" class="flex flex-col gap-4 overflow-y-auto flex-grow" id="recent-documents-list" tabindex="0">
+     <li>
+      <a class="flex items-center gap-4 p-2 rounded-md focus:outline-none" href="#" tabindex="0">
+       <img alt="Thumbnail of brain tumor medical scan showing a cross-sectional MRI image with highlighted tumor area" class="w-16 h-16 object-cover rounded-md border border-purple-300" height="64" loading="lazy" src="https://storage.googleapis.com/a1aa/image/6cb77f69-7b19-4f22-2db1-ca7f842b9005.jpg" width="64"/>
+       <div class="flex flex-col">
+        <span class="font-semibold select-text">
+         Brain Tumor Scan #1
+        </span>
+        <span class="text-sm text-purple-500 select-text">
+         Analyzed on 2024-06-01
+        </span>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center gap-4 p-2 rounded-md focus:outline-none" href="#" tabindex="0">
+       <img alt="Thumbnail of lung cancer medical scan showing a chest X-ray with marked suspicious nodules" class="w-16 h-16 object-cover rounded-md border border-purple-300" height="64" loading="lazy" src="https://storage.googleapis.com/a1aa/image/70b6913e-186e-4d5f-1e27-d4ab91fe38f1.jpg" width="64"/>
+       <div class="flex flex-col">
+        <span class="font-semibold select-text">
+         Lung Cancer Scan #2
+        </span>
+        <span class="text-sm text-purple-500 select-text">
+         Analyzed on 2024-05-28
+        </span>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center gap-4 p-2 rounded-md focus:outline-none" href="#" tabindex="0">
+       <img alt="Thumbnail of breast cancer medical scan showing a mammogram image with highlighted suspicious mass" class="w-16 h-16 object-cover rounded-md border border-purple-300" height="64" loading="lazy" src="https://storage.googleapis.com/a1aa/image/3474c4ff-aa11-4906-3cac-0d9393e56d17.jpg" width="64"/>
+       <div class="flex flex-col">
+        <span class="font-semibold select-text">
+         Breast Cancer Scan #3
+        </span>
+        <span class="text-sm text-purple-500 select-text">
+         Analyzed on 2024-05-20
+        </span>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center gap-4 p-2 rounded-md focus:outline-none" href="#" tabindex="0">
+       <img alt="Thumbnail of skin cancer medical scan showing a dermatoscopic image of a suspicious mole" class="w-16 h-16 object-cover rounded-md border border-purple-300" height="64" loading="lazy" src="https://storage.googleapis.com/a1aa/image/527a02ce-dd65-47b5-c259-56ab46c91039.jpg" width="64"/>
+       <div class="flex flex-col">
+        <span class="font-semibold select-text">
+         Skin Cancer Scan #4
+        </span>
+        <span class="text-sm text-purple-500 select-text">
+         Analyzed on 2024-05-15
+        </span>
+       </div>
+      </a>
+     </li>
+    </ul>
+   </section>
+   <!-- Chat Section -->
+   <section aria-label="Chat Section" class="rounded-lg shadow p-6 w-full md:w-2/4 flex flex-col min-h-[60vh] max-h-[65vh]">
+    <h2 class="text-xl font-semibold mb-4 select-none">
+     Chat
+    </h2>
+    <div class="flex flex-col flex-grow">
+      <div aria-label="Chat messages container" aria-live="polite" aria-relevant="additions" class="flex flex-col gap-4 overflow-y-auto flex-grow border border-purple-300 rounded-md p-4 bg-purple-50 text-lg min-h-[200px]" id="chat-messages" tabindex="0">
+      </div>
+      <form aria-label="Send message form" autocomplete="off" class="mt-4 flex items-center gap-2 bg-white rounded-full px-4 py-3 shadow border border-purple-200 w-full" id="chat-form" style="max-width:100%;">
+       <select id="chat-language" class="border-none bg-transparent text-lg px-2 py-1 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-400 transition min-w-[120px]">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="mr">Marathi</option>
+       </select>
+       <input aria-label="Type your message" class="flex-grow border-none bg-transparent text-lg px-2 py-1 focus:outline-none" id="chat-input" name="chat-input" placeholder="Type your message..." required type="text"/>
+       <button type="button" id="mic-btn" aria-label="Record message" class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200 transition text-2xl shadow border border-purple-200" style="min-width:48px; min-height:48px;">
+        <i class="fas fa-microphone"></i>
+       </button>
+       <button aria-label="Send message" class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition text-2xl shadow" type="submit" style="min-width:48px; min-height:48px;">
+        <i class="fas fa-paper-plane"></i>
+       </button>
+      </form>
+    </div>
+   </section>
+   <!-- Detection Buttons Section (new, right column) -->
+   <section class="rounded-lg shadow p-6 w-full md:w-1/4 flex flex-col items-center justify-center gap-6 min-h-[60vh] max-h-[65vh]">
+     <h2 class="text-xl font-semibold mb-4 select-none">Disease Detection Shortcuts</h2>
+     <div class="flex flex-col items-center gap-6 w-full">
+       <a href="http://localhost:8003" target="_blank" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors shadow-md text-lg font-semibold">
+         <i class="fas fa-microscope"></i>
+         <span>Melanoma Detection</span>
+       </a>
+       <a href="http://localhost:8002" target="_blank" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors shadow-md text-lg font-semibold">
+         <i class="fas fa-lungs"></i>
+         <span>Pneumonia Detection</span>
+       </a>
+       <button onclick="window.open('http://127.0.0.1:8001/', '_blank')" class="w-full bg-purple-600 text-white px-4 py-3 rounded-md font-semibold hover:bg-purple-700 transition flex items-center justify-center gap-2 text-lg">
+         <i class="fas fa-brain"></i>
+         Brain Tumor Prediction
+       </button>
+     </div>
+   </section>
+  </main>
+
+  <!-- Brain Tumor Prediction Section (hidden by default) -->
+  <div id="brainTumorSection" style="display:none;">
+    <!-- Paste the content of brain_tumor_predict.html here, but remove <html>, <head>, <body> tags -->
+  </div>
+
+  <div class="fixed top-6 right-8 z-50 flex gap-4">
+    <a href="http://localhost:8502" target="_blank" id="medical-term-analyzer-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105 flex items-center text-lg">
+      <i class="fas fa-stethoscope mr-2"></i>Medical Term Analyzer
+    </a>
+    <a href="http://localhost:8501" target="_blank" id="rag-chatbot-btn" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105 flex items-center text-lg">
+      <i class="fas fa-robot mr-2"></i>RAG CHATBOT
+    </a>
+  </div>
+
+  <script>
+   // File input handling
+    const fileInput = document.getElementById('image-upload');
+    const fileChosen = document.getElementById('file-chosen');
+    const chooseFileBtn = document.getElementById('choose-file-btn');
+
+    if (chooseFileBtn && fileInput && fileChosen) {
+      chooseFileBtn.addEventListener('click', () => {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) {
+          fileChosen.textContent = fileInput.files[0].name;
+        } else {
+          fileChosen.textContent = 'No file chosen';
+        }
+      });
+    }
+
+    // Chat functionality (real-time backend connection)
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatLanguage = document.getElementById('chat-language');
+    const micBtn = document.getElementById('mic-btn');
+    let isRecording = false;
+    let recognition;
+
+    // Speech-to-text (microphone button)
+    micBtn.addEventListener('click', () => {
+      if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert('Speech recognition not supported in this browser');
+        return;
+      }
+      if (!isRecording) {
+        micBtn.textContent = '⏹️';
+        isRecording = true;
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.lang = chatLanguage.value === 'en' ? 'en-US' : chatLanguage.value === 'hi' ? 'hi-IN' : 'mr-IN';
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.onresult = (event) => {
+          chatInput.value = event.results[0][0].transcript;
+        };
+        recognition.onend = () => {
+          isRecording = false;
+          micBtn.textContent = '🎤';
+        };
+        recognition.start();
+      } else {
+        recognition.stop();
+        isRecording = false;
+        micBtn.textContent = '🎤';
+      }
+    });
+
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message) return;
+      const language = chatLanguage.value;
+
+      // Append user message with animation
+      const userMessageWrapper = document.createElement('div');
+      userMessageWrapper.className = 'flex flex-col space-y-1 animate-slide-in-right';
+      const userLabel = document.createElement('p');
+      userLabel.className = 'text-lg font-semibold text-purple-700 select-none';
+      userLabel.textContent = 'You:';
+      const userMessage = document.createElement('p');
+      userMessage.className =
+        'text-purple-900 bg-white p-3 rounded-md shadow-sm max-w-xs md:max-w-sm break-words select-text text-lg';
+      userMessage.textContent = message;
+      userMessageWrapper.appendChild(userLabel);
+      userMessageWrapper.appendChild(userMessage);
+      chatMessages.appendChild(userMessageWrapper);
+
+      chatInput.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      chatInput.focus();
+
+      // Send message to backend and display response
+      try {
+        const response = await fetch('/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: message,
+            language: language,
+            is_speech: true
+          })
+        });
+        const data = await response.json();
+        const botMessageWrapper = document.createElement('div');
+        botMessageWrapper.className = 'flex flex-col space-y-1 self-start animate-slide-in-left';
+        const botLabel = document.createElement('p');
+        botLabel.className = 'text-lg font-semibold text-purple-700 select-none';
+        botLabel.textContent = 'Bot:';
+        const botMessage = document.createElement('p');
+        botMessage.className =
+          'text-purple-900 bg-white p-3 rounded-md shadow-sm max-w-xs md:max-w-sm break-words select-text text-lg';
+        botMessage.textContent = data.response || 'No response';
+        botMessageWrapper.appendChild(botLabel);
+        botMessageWrapper.appendChild(botMessage);
+        // If audio is returned, add audio player
+        if (data.is_speech && data.audio) {
+          const audio = document.createElement('audio');
+          audio.controls = true;
+          audio.className = 'mt-2';
+          audio.innerHTML = `<source src="data:audio/mp3;base64,${data.audio}" type="audio/mp3">Your browser does not support the audio element.`;
+          botMessageWrapper.appendChild(audio);
+        }
+        chatMessages.appendChild(botMessageWrapper);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      } catch (error) {
+        const botMessageWrapper = document.createElement('div');
+        botMessageWrapper.className = 'flex flex-col space-y-1 self-start animate-slide-in-left';
+        const botLabel = document.createElement('p');
+        botLabel.className = 'text-lg font-semibold text-purple-700 select-none';
+        botLabel.textContent = 'Bot:';
+        const botMessage = document.createElement('p');
+        botMessage.className =
+          'text-purple-900 bg-white p-3 rounded-md shadow-sm max-w-xs md:max-w-sm break-words select-text text-lg';
+        botMessage.textContent = 'Error: Could not connect to backend.';
+        botMessageWrapper.appendChild(botLabel);
+        botMessageWrapper.appendChild(botMessage);
+        chatMessages.appendChild(botMessageWrapper);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+    });
+  </script>
+ </body>
+</html> 
